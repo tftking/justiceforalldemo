@@ -1,0 +1,37 @@
+type PracticeArea @table {
+  name: String!
+  description: String!
+  iconUrl: String
+}
+
+type Lawyer @table {
+  firstName: String!
+  lastName: String!
+  title: String!
+  email: String!
+  bio: String
+  photoUrl: String
+  phoneNumber: String
+}
+
+type Article @table {
+  title: String!
+  content: String!
+  publishedAt: Timestamp!
+  imageUrl: String
+  summary: String
+  author: Lawyer
+}
+
+type Testimonial @table {
+  clientName: String!
+  testimonialText: String!
+  receivedAt: Timestamp!
+  clientCompany: String
+  isApproved: Boolean
+}
+
+type ArticlePracticeArea @table(key: ["article", "practiceArea"]) {
+  article: Article!
+  practiceArea: PracticeArea!
+}

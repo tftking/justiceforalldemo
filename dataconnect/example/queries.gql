@@ -1,0 +1,28 @@
+mutation CreatePracticeArea @auth(level: USER) {
+  practiceArea_insert(data: {
+    name: "Example Practice Area",
+    description: "Example Description",
+  })
+}
+
+query ListPracticeAreas @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  practiceAreas {
+    id
+    name
+    description
+  }
+}
+
+mutation UpdateTestimonial($id: UUID!, $isApproved: Boolean!) @auth(level: USER) {
+  testimonial_update(key: {id: $id}, data: {isApproved: $isApproved})
+}
+
+query ListLawyers @auth(level: USER) {
+  lawyers {
+    id
+    firstName
+    lastName
+    title
+    email
+  }
+}

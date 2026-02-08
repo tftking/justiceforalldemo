@@ -1,0 +1,52 @@
+mutation SeedDatabase @transaction @auth(level: PUBLIC, insecureReason: "This operation is only used to populate the database with seed data.") {
+  lawyer_insertMany(data: [
+    {
+      firstName: "Jane",
+      lastName: "Doe",
+      email: "jane.doe@example.com",
+      title: "Senior Partner"
+    },
+    {
+      firstName: "John",
+      lastName: "Smith",
+      email: "john.smith@example.com",
+      title: "Associate"
+    }
+  ])
+  practiceArea_insertMany(data: [
+    {
+      name: "Criminal Law",
+      description: "Expertise in criminal law",
+    },
+    {
+      name: "Family Law",
+      description: "Expertise in family law",
+    }
+  ])
+  article_insertMany(data: [
+    {
+      title: "Understanding Criminal Law",
+      content: "A detailed guide to criminal law",
+      publishedAt: "2024-01-01T00:00:00Z",
+      summary: "A summary of criminal law",
+    },
+    {
+      title: "Navigating Family Law",
+      content: "A detailed guide to family law",
+      publishedAt: "2024-02-01T00:00:00Z",
+      summary: "A summary of family law",
+    }
+  ])
+  testimonial_insertMany(data: [
+    {
+      clientName: "Bob",
+      testimonialText: "Great service",
+      receivedAt: "2024-03-01T00:00:00Z"
+    },
+    {
+      clientName: "Alice",
+      testimonialText: "Excellent results",
+      receivedAt: "2024-04-01T00:00:00Z"
+    }
+  ])
+}
